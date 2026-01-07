@@ -9,8 +9,11 @@ const PORT = process.env.PORT || 3000;
 // Middleware
 app.use(cors({
     origin: [
-        // Erlaube alle Origins oder spezifische Domains hier eintragen
-        ...(process.env.NODE_ENV !== 'production' ? ['http://localhost:3000', 'http://localhost:8080'] : ['*'])
+        // mellow Studio Domain
+        'https://www.mellow.studio',
+        'https://mellow.studio',
+        // Lokale Entwicklung
+        ...(process.env.NODE_ENV !== 'production' ? ['http://localhost:3000', 'http://localhost:8080', 'http://127.0.0.1:5500'] : [])
     ],
     credentials: true
 }));
